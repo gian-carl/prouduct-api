@@ -1,0 +1,100 @@
+@ProductsAPI_HostAddress = https://localhost:5001
+
+### Get all products
+GET {{ProductsAPI_HostAddress}}/api/products
+Accept: application/json
+
+### Get product by ID
+GET {{ProductsAPI_HostAddress}}/api/products/1
+Accept: application/json
+
+### Search products
+GET {{ProductsAPI_HostAddress}}/api/products?search=laptop
+Accept: application/json
+
+### Filter by category
+GET {{ProductsAPI_HostAddress}}/api/products?category=Electronics
+Accept: application/json
+
+### Filter by price range
+GET {{ProductsAPI_HostAddress}}/api/products?minPrice=20&maxPrice=100
+Accept: application/json
+
+### Get with pagination
+GET {{ProductsAPI_HostAddress}}/api/products?page=2&pageSize=5
+Accept: application/json
+
+### Get all categories
+GET {{ProductsAPI_HostAddress}}/api/products/categories
+Accept: application/json
+
+### Get search suggestions
+GET {{ProductsAPI_HostAddress}}/api/products/search/suggestions?term=lap
+Accept: application/json
+
+### Get low stock products
+GET {{ProductsAPI_HostAddress}}/api/products/low-stock?threshold=20
+Accept: application/json
+
+### Create new product
+POST {{ProductsAPI_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Headphones",
+  "description": "Noise cancelling wireless headphones",
+  "price": 199.99,
+  "stock": 30,
+  "category": "Electronics"
+}
+
+### Update product
+PUT {{ProductsAPI_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Updated Laptop",
+  "description": "Updated description for laptop",
+  "price": 1399.99,
+  "stock": 20,
+  "category": "Electronics"
+}
+
+### Update stock only
+PATCH {{ProductsAPI_HostAddress}}/api/products/1/stock
+Content-Type: application/json
+
+{
+  "stock": 15
+}
+
+### Delete product
+DELETE {{ProductsAPI_HostAddress}}/api/products/1
+
+### Bulk create products
+POST {{ProductsAPI_HostAddress}}/api/products/bulk
+Content-Type: application/json
+
+[
+  {
+    "name": "USB Cable",
+    "description": "High-speed USB-C cable",
+    "price": 19.99,
+    "stock": 150,
+    "category": "Electronics"
+  },
+  {
+    "name": "Notebook",
+    "description": "Premium leather notebook",
+    "price": 24.99,
+    "stock": 80,
+    "category": "Office Supplies"
+  },
+  {
+    "name": "Water Bottle",
+    "description": "Insulated stainless steel water bottle",
+    "price": 29.99,
+    "stock": 120,
+    "category": "Home & Kitchen"
+  }
+]
